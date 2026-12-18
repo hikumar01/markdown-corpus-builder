@@ -83,11 +83,13 @@ class DesignHandlerMixin:
         try:
             psd = PSDImage.open(source)
             lines = ["## Photoshop layer inventory\n", f"- Size: {psd.width} x {psd.height} px"]
-            layer_lines = list(psd_layer_lines(psd))
-            lines.append(f"- Layers listed: {len(layer_lines)}")
+            layer_lines, truncated = psd_layer_lines(psd)
+            lines.append(f"- Layers listed: {len(layer_lines)}" + (" (truncated)" if truncated else ""))
             if layer_lines:
                 lines.extend(["", "### Layers"])
                 lines.extend(layer_lines)
+                if truncated:
+                    lines.append(f"- ... truncated after {len(layer_lines)} layers")
             else:
                 lines.append("- No layers were exposed by psd-tools")
             return "\n".join(lines).rstrip() + "\n"
@@ -147,19 +149,20 @@ def companion_exports(source: Path) -> list[Path]:
         return []
 
 
-def psd_layer_lines(psd: object, limit: int = 200) -> list[str]:
+def psd_layer_lines(psd: object, limit: int = 200) -> tuple[list[str], bool]:
+    """Return up to `limit` indented layer lines and whether more layers were left out."""
     lines: list[str] = []
+    truncated = False
 
     def walk(container: object, depth: int) -> None:
-        if len(lines) >= limit:
-            return
+        nonlocal truncated
         try:
             children = list(container)  # type: ignore[arg-type]
         except TypeError:
             return
         for layer in children:
             if len(lines) >= limit:
-                lines.append(f"- ... truncated after {limit} layers")
+                truncated = True
                 return
             name = md_escape(str(getattr(layer, "name", "<unnamed>") or "<unnamed>"), limit=200)
             visible = getattr(layer, "visible", None)
@@ -172,4 +175,4 @@ def psd_layer_lines(psd: object, limit: int = 200) -> list[str]:
             walk(layer, depth + 1)
 
     walk(psd, 0)
-    return lines
+    return lines, truncated
