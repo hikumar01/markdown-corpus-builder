@@ -16,11 +16,11 @@ The conversion runs on your machine only. Claude usage starts later, when you po
 ## Quick start
 
 ```bash
-brew install python@3.13 ffmpeg tesseract
+brew install python@3.14 ffmpeg tesseract
 brew install exiftool librsvg imagemagick ghostscript
 brew install --cask libreoffice
 
-python3.13 -m venv ~/md-convert-env
+python3.14 -m venv ~/md-convert-env
 source ~/md-convert-env/bin/activate
 pip install --upgrade pip
 pip install -e '.[apple-silicon-transcription,design]'
@@ -69,11 +69,11 @@ brew install --cask libreoffice      # only if you have legacy .doc/.ppt or bina
 
 ## Step 3 — Python environment
 
-Use Python 3.13. (The newest 3.14 can cause `pip` to install an outdated markitdown, because some of its dependencies don't ship 3.14 wheels yet.)
+Use Python 3.14 (3.11–3.14 are supported). Python 3.15 is not supported yet because markitdown 0.1.10 requires Python < 3.15, and `pip install` stops with a clear "requires a different Python" error there. Homebrew's plain `python3` may already be 3.15, so call `python3.14` explicitly.
 
 ```bash
-brew install python@3.13
-python3.13 -m venv ~/md-convert-env
+brew install python@3.14
+python3.14 -m venv ~/md-convert-env
 source ~/md-convert-env/bin/activate
 pip install --upgrade pip
 ```
@@ -100,7 +100,7 @@ python -m pip freeze --local > requirements-lock.txt
 To recreate that exact Python environment later:
 
 ```bash
-python3.13 -m venv ~/md-convert-env
+python3.14 -m venv ~/md-convert-env
 source ~/md-convert-env/bin/activate
 pip install --upgrade pip
 pip install -r requirements-lock.txt
@@ -144,7 +144,7 @@ source ~/md-convert-env/bin/activate
 | librsvg *(optional)* | `brew install librsvg` | render SVG → companion PNG |
 | ImageMagick / Ghostscript *(optional)* | `brew install imagemagick ghostscript` | render HEIC/TIFF fallbacks, AI/EPS, PSD pages/frames/scenes |
 | LibreOffice | `brew install --cask libreoffice` | legacy `.doc`/`.ppt`, binary `.xlsb` |
-| Python 3.13 + venv | `brew install python@3.13` | isolated runtime for the Python tools |
+| Python 3.14 + venv | `brew install python@3.14` | isolated runtime for the Python tools |
 | markitdown | `pip install` | documents → Markdown |
 | mlx-whisper | `pip install` | audio/video → transcript |
 | fonttools | `pip install` | font metadata |
