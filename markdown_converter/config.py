@@ -28,7 +28,7 @@ class Settings:
         whisper_model: str | None = None,
         whisper_lang: str | None = None,
         render_density: str | None = None,
-    ) -> "Settings":
+    ) -> Settings:
         return cls(
             src=src,
             out=out,

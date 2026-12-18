@@ -5,8 +5,9 @@ import os
 import re
 import xml.etree.ElementTree as ET
 from collections import OrderedDict
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from .markdown import md_escape
 
@@ -244,4 +245,4 @@ class StructuredPackageExtractor:
                 alpha = f", alpha {alpha_value:g}"
             except Exception:
                 alpha = ""
-        return "#%02X%02X%02X%s" % (vals[0], vals[1], vals[2], alpha)
+        return f"#{vals[0]:02X}{vals[1]:02X}{vals[2]:02X}{alpha}"

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 import shutil
+import sys
 import tempfile
 from pathlib import Path
 
@@ -138,15 +139,15 @@ class MarkdownConverter:
         optional_tools = sorted({tool for capability in capabilities for tool in capability.optional_tools} - set(required_tools))
         missing = self.tools.warn_missing(required_tools)
         if missing:
-            print(f"(heads up) required tools not found for this corpus: {' '.join(missing)}", file=os.sys.stderr)
-            print("           related files may fail. If unexpected, activate your venv:", file=os.sys.stderr)
-            print("           source ~/md-convert-env/bin/activate", file=os.sys.stderr)
-            print(file=os.sys.stderr)
+            print(f"(heads up) required tools not found for this corpus: {' '.join(missing)}", file=sys.stderr)
+            print("           related files may fail. If unexpected, activate your venv:", file=sys.stderr)
+            print("           source ~/md-convert-env/bin/activate", file=sys.stderr)
+            print(file=sys.stderr)
         optional_missing = self.tools.warn_missing(optional_tools)
         if optional_missing:
-            print(f"(heads up) optional helpers not found for this corpus: {' '.join(optional_missing)}", file=os.sys.stderr)
-            print("           conversion will continue, but metadata, rendering, OCR, or design detail may be reduced.", file=os.sys.stderr)
-            print(file=os.sys.stderr)
+            print(f"(heads up) optional helpers not found for this corpus: {' '.join(optional_missing)}", file=sys.stderr)
+            print("           conversion will continue, but metadata, rendering, OCR, or design detail may be reduced.", file=sys.stderr)
+            print(file=sys.stderr)
 
     def _scan_extensions(self, src: Path) -> set[str]:
         exts: set[str] = set()
@@ -163,7 +164,7 @@ class MarkdownConverter:
 
     @staticmethod
     def _is_pruned_name(name: str) -> bool:
-        return name.startswith(".") or name == "__MACOSX" or name.startswith("._")
+        return name.startswith(".") or name == "__MACOSX"  # also covers AppleDouble "._*" files
 
 
 def extension_for(name: str) -> str:

@@ -2,7 +2,8 @@ from __future__ import annotations
 
 import json
 import shutil
-from configparser import ConfigParser, Error as ConfigParserError
+from configparser import ConfigParser
+from configparser import Error as ConfigParserError
 from pathlib import Path
 from urllib.parse import urlparse
 

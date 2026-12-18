@@ -16,9 +16,9 @@ class ConverterResult:
         return self.issue.render() if self.issue else ""
 
     @classmethod
-    def skipped(cls) -> "ConverterResult":
+    def skipped(cls) -> ConverterResult:
         return cls(success=True, produced=False)
 
     @classmethod
-    def failed(cls, code: ConversionErrorCode, message: str, detail: str = "") -> "ConverterResult":
+    def failed(cls, code: ConversionErrorCode, message: str, detail: str = "") -> ConverterResult:
         return cls(success=False, produced=False, issue=ConversionIssue(code, message, detail))

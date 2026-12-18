@@ -28,3 +28,8 @@ packages = ["markdown_converter"]
 [tool.ruff]
 line-length = 140
 target-version = "py311"
+
+[tool.ruff.lint]
+# Converters are best-effort: one unreadable or unusual file must become a
+# readable note or a reported failure, never abort the whole run.
+ignore = ["BLE001"]
