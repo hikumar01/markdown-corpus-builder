@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import importlib.util
+import os
 import shutil
 import subprocess
+import sys
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -32,7 +34,11 @@ class ToolRunner:
         self.soffice = self._find_soffice()
 
     def which(self, name: str) -> str | None:
-        return shutil.which(name)
+        # Prefer console scripts installed next to this interpreter (venv/pipx bin),
+        # so markitdown and mlx_whisper work even when that environment is not activated.
+        env_bin = str(Path(sys.executable).parent)
+        search_path = os.pathsep.join(filter(None, [env_bin, os.environ.get("PATH")]))
+        return shutil.which(name, path=search_path)
 
     def exists(self, name: str) -> bool:
         if name.startswith("python:"):
@@ -48,6 +54,8 @@ class ToolRunner:
         quiet: bool = False,
     ) -> CommandResult:
         str_args = [str(arg) for arg in args]
+        if os.sep not in str_args[0]:
+            str_args[0] = self.which(str_args[0]) or str_args[0]
         try:
             completed = subprocess.run(
                 str_args,
