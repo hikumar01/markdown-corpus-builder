@@ -3,9 +3,9 @@ requires = ["hatchling>=1.33"]
 build-backend = "hatchling.build"
 
 [project]
-name = "local-markdown-converter"
+name = "markdown-corpus-builder"
 version = "5.0.0"
-description = "Local mixed-format project to Markdown converter"
+description = "Build a local, self-contained Markdown corpus from mixed-format project files for Claude and other LLM tools"
 readme = "README.md"
 requires-python = ">=3.11,<3.15"
 dependencies = [

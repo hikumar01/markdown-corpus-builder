@@ -1,4 +1,4 @@
-# Local Markdown Converter
+# Markdown Corpus Builder
 
 Convert a local mixed-format project into a self-contained Markdown corpus that Claude, Claude Code, Cowork, or another Markdown-oriented reader can search and reason over. The converter handles **PDF, video, Word (.doc/.docx), Excel (.xls/.xlsx/.xlsm/.xlsb), PowerPoint (.ppt/.pptx), RTF, Apple Pages, JSON, images/design files (jpg/png/tif/heic/svg/ai/eps/psd/xd/fig), fonts, plain text, OneNote export notes, and zip archives**.
 
