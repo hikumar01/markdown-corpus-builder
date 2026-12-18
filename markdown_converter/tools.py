@@ -95,6 +95,8 @@ def format_command(args: Iterable[str | Path]) -> str:
 
 
 def format_tool_name(name: str) -> str:
+    if name == "gs":
+        return "gs(Ghostscript)"
     if name == "python:psd_tools":
         return "psd-tools"
     if name.startswith("python:"):

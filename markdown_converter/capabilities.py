@@ -95,7 +95,7 @@ CAPABILITIES = (
         VECTOR_EXTS,
         "_visual_markdown",
         "Vector art rendered into PNG pages/artboards when local tools expose them.",
-        optional_tools=("magick", "convert", "ghostscript", "exiftool", "tesseract"),
+        optional_tools=("magick", "convert", "gs", "exiftool", "tesseract"),
         note_by_ext={ext: "Rendered vector-art pages/artboards plus metadata and OCR. Text converted to outlines may only be available through OCR." for ext in VECTOR_EXTS},
     ),
     ConverterCapability(
