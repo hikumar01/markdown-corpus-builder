@@ -41,7 +41,7 @@ The project uses two kinds of external tools: **Python packages** and **system c
 - `convert`  
   Older ImageMagick command fallback.
 
-- `Ghostscript`  
+- `Ghostscript` / `gs`  
   Used by ImageMagick for PDF/PostScript/EPS/AI rendering support.
 
 - `LibreOffice` / `soffice`  

@@ -280,6 +280,7 @@ Re-running is cheap and safe. Change detection is by **content hash** — there 
 - **Atomic writes.** Each `.md` is built in a temp file and renamed into place only on success, so an interrupted run never leaves a half-written output that a later run mistakes for finished.
 - **Deletes partial/failed output.** On any failure (nonzero exit *or* a zero-byte file) the `.md` is removed, so it retries next run while completed files keep skipping. A real failure also surfaces the underlying tool's own message (e.g. markitdown's "include the optional dependency `[xls]`").
 - **Archive retry behavior.** An archive hash is recorded only after all inner conversions finish without failures. If a file inside an archive fails, the archive is retried on the next run even when the zip bytes are unchanged.
+- **Interrupting is safe.** Press Ctrl-C at any point: files already converted in this run are saved to `.convert_hashes`, the in-progress file is discarded, and the next run continues where it stopped (exit status 130).
 - **Force a full rebuild:** `convert-to-markdown --force in out` reconverts everything and rewrites the manifest. `FORCE=1` is still accepted for existing scripts, but `--force` is preferred for normal use.
 
 ## Detailed end-of-run report
@@ -347,6 +348,8 @@ Starter prompts:
 - "Where is `<module X>` described? Summarize how it behaves, and cite the files."
 - "Compare how `<topic>` is handled across these documents, and flag any contradictions."
 - "List every document that mentions `<thing>`, with a one-line note on each."
+
+For a full decision log across the corpus, paste [guidelines.md](guidelines.md) as the prompt: it asks Claude for a deduplicated, chronological "Project Decision Tracker" with sources, rationale, risks and open questions.
 
 ## With claude.ai Projects (browser / mobile)
 
@@ -438,6 +441,8 @@ These started as optional add-ons and are now built in:
 Run these before committing converter changes:
 
 ```bash
+pip install -e '.[dev]'
+ruff check .
 python3 -m compileall -q markdown_converter convert_to_markdown.py
 git --no-pager diff --check -- README.md pyproject.toml markdown_converter
 ```
