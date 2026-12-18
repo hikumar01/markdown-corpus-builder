@@ -27,12 +27,12 @@ def main(argv: list[str] | None = None) -> int:
     if not src.is_dir():
         print(f"ERROR: input folder not found: {src}", file=sys.stderr)
         return 1
-    out.mkdir(parents=True, exist_ok=True)
     src_abs = src.resolve()
     out_abs = out.resolve()
     if out_abs == src_abs or src_abs in out_abs.parents:
         print(f"ERROR: output ({out}) is inside input ({src}). Choose a separate output folder.", file=sys.stderr)
         return 1
+    out.mkdir(parents=True, exist_ok=True)
     settings = Settings.from_env(
         src_abs,
         out_abs,
