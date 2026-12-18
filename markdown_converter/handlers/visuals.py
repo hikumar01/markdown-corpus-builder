@@ -133,7 +133,7 @@ class VisualHandlerMixin:
             page.unlink(missing_ok=True)
         if self.tools.exists("sips"):
             result = self.tools.run(["sips", "-s", "format", "png", source, "--out", asset_dir / "page-000.png"], quiet=True)
-            if result.ok and (asset_dir / "page-000.png").stat().st_size > 0:
+            if result.ok and rendered_pages(asset_dir):
                 return True
         shutil.rmtree(asset_dir, ignore_errors=True)
         return False
