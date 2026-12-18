@@ -31,7 +31,12 @@ class MarkdownConverter:
             print("(force mode: reconverting everything)")
         print(f"Converting '{self.settings.src}'  ->  '{self.settings.out}'   (change detection: content hash)")
         print()
-        self._walk(self.settings.src, self.settings.out)
+        try:
+            self._walk(self.settings.src, self.settings.out)
+        except KeyboardInterrupt:
+            self.manifest.write(keep_unvisited=True)
+            print("\nInterrupted: finished files are saved and will be skipped next run.", file=sys.stderr)
+            return 130
         self.manifest.write()
         report_path = self.settings.out / "_conversion_report.json"
         text = self.report.render(self.settings.src, self.settings.out, self.settings.force)
@@ -76,6 +81,7 @@ class MarkdownConverter:
             self.manifest.record(display_path, digest)
             return
         print(f"-> {display_path}  (extracting)")
+        self.manifest.forget(display_path)
         shutil.rmtree(zip_out, ignore_errors=True)
         zip_out.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory() as tmp_name:
@@ -113,7 +119,11 @@ class MarkdownConverter:
             return
         print(f"-> {display_path}")
         tmpdest.unlink(missing_ok=True)
-        result = self.registry.convert(source, tmpdest, ext)
+        try:
+            result = self.registry.convert(source, tmpdest, ext)
+        except BaseException:
+            tmpdest.unlink(missing_ok=True)
+            raise
         if result.success:
             if result.produced:
                 if tmpdest.exists() and tmpdest.stat().st_size > 0:

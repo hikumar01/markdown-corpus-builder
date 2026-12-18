@@ -17,11 +17,18 @@ class HashManifest:
         if digest:
             self.new[display_path] = digest
 
-    def write(self) -> None:
+    def forget(self, display_path: str) -> None:
+        """Drop an entry whose output is about to be rebuilt, so an interrupted rebuild is never treated as complete."""
+        self.old.pop(display_path, None)
+        self.new.pop(display_path, None)
+
+    def write(self, *, keep_unvisited: bool = False) -> None:
+        """Write the manifest; keep_unvisited also keeps entries this run never reached (used after an interrupt)."""
+        entries = {**self.old, **self.new} if keep_unvisited else self.new
         self.path.parent.mkdir(parents=True, exist_ok=True)
         tmp = self.path.with_name(f".{self.path.name}.partial")
         with tmp.open("w", encoding="utf-8") as handle:
-            for key, digest in self.new.items():
+            for key, digest in entries.items():
                 handle.write(f"{key}\t{digest}\n")
         tmp.replace(self.path)
 
